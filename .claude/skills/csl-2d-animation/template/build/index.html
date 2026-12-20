@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:500;src:url(fonts/Poppins_500Medium.ttf)}
+@font-face{font-family:P;font-weight:500;font-style:italic;src:url(fonts/Poppins_500Medium_Italic.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(fonts/Poppins_600SemiBold.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/Poppins_700Bold.ttf)}
+@font-face{font-family:P;font-weight:700;font-style:italic;src:url(fonts/Poppins_700Bold_Italic.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(fonts/Poppins_800ExtraBold.ttf)}
+:root{--navy:#0B1F3A;--navy2:#13305A;--gold:#F2B33D;--dgold:#9A6410;--white:#fff;--grey:#C9D2E0;--green:#22A06B;--red:#E5484D;--blue:#2563EB;--slate:#3A4658}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;background:#071428;overflow:hidden;font-family:P,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;
+ background:radial-gradient(1400px 900px at 50% 28%,#183C6E 0%,#0F2A4F 38%,#0B1F3A 62%,#06132A 100%)}
+#grid{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(#fff 2px,transparent 2px),linear-gradient(90deg,#fff 2px,transparent 2px);background-size:96px 96px}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(2,8,20,.55) 100%);z-index:50}
+.dot{position:absolute;border-radius:50%;background:var(--gold);opacity:.35}
+.scene{position:absolute;inset:0;visibility:hidden}
+.cam{position:absolute;inset:0;transform-origin:50% 50%}
+.abs{position:absolute}
+.card{position:absolute;background:#fff;border-radius:40px;box-shadow:0 40px 70px rgba(2,8,20,.45),0 10px 22px rgba(2,8,20,.35),inset 0 3px 0 rgba(255,255,255,.9)}
+.dcard{position:absolute;background:linear-gradient(180deg,#1A3D70,#12305A);border-radius:40px;border:3px solid rgba(242,179,61,.55);box-shadow:0 40px 70px rgba(2,8,20,.5),0 10px 22px rgba(2,8,20,.4),inset 0 3px 0 rgba(255,255,255,.14)}
+.chip{position:absolute;display:flex;align-items:center;gap:18px;white-space:nowrap;padding:16px 38px;border-radius:999px;font-weight:700;font-size:56px;line-height:1.1;box-shadow:0 18px 34px rgba(2,8,20,.4)}
+.chip.gold{background:var(--gold);color:var(--navy)}
+.chip.white{background:#fff;color:var(--navy)}
+.chip.navy{background:var(--navy2);color:#fff;border:3px solid rgba(242,179,61,.6)}
+.chip.red{background:var(--red);color:#fff}
+.chip.green{background:var(--green);color:#fff}
+.t{position:absolute;white-space:nowrap;font-weight:800;color:#fff;line-height:1.05}
+.lead{font-style:italic;font-weight:500;color:var(--grey)}
+.g{color:var(--gold)}.n{color:var(--navy)}
+svg{overflow:visible}
+.circ{position:absolute;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 28%,#3C66A3,#1B3C6B 60%,#142F57);box-shadow:0 40px 70px rgba(2,8,20,.5),inset 0 0 0 6px rgba(242,179,61,.7)}
+.phone{position:absolute;width:470px;height:800px;border-radius:70px;background:#0A1424;padding:16px;box-shadow:0 50px 90px rgba(2,8,20,.6),inset 0 0 0 4px #24385C}
+.phone .scr{width:100%;height:100%;border-radius:56px;background:#EEF2F8;overflow:hidden;position:relative}
+#caps{position:absolute;left:0;right:0;bottom:62px;display:flex;justify-content:center;z-index:40}
+.cap{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(6,19,40,.88);border:3px solid rgba(242,179,61,.5);border-radius:36px;padding:14px 42px;font-weight:700;font-size:58px;color:#fff;box-shadow:0 14px 30px rgba(0,0,0,.4);visibility:hidden}
+.cap span{display:inline-block;margin:0 .14em}
+.bar{position:absolute;border-radius:12px}
+</style></head><body>
+<div id="stage">
+ <div id="grid"></div>
+ <div id="dots"></div>
+
+<!-- ============ S1 ============ -->
+<section class="scene" id="s1"><div class="cam">
+ <div class="t lead" id="s1k" style="left:120px;top:150px;font-size:62px">You've just finished</div>
+ <div class="abs" id="s1title" style="left:120px;top:235px;height:210px">
+   <div class="bar" id="s1hl" style="left:352px;top:24px;width:540px;height:148px;background:var(--gold);border-radius:24px"></div>
+   <div class="t" style="left:0;top:0;font-size:172px;letter-spacing:-2px"><span id="s1a">CMA</span> <span id="s1b">Final</span></div>
+ </div>
+ <div class="abs" id="s1check" style="left:985px;top:262px;width:130px;height:130px" data-icon="check"></div>
+ <div class="dcard" id="s1q1" style="left:120px;top:490px;width:900px;height:140px"><div class="t" style="left:48px;top:30px;font-size:70px;font-weight:700"><span class="g">&ldquo;</span>Let me clear first.<span class="g">&rdquo;</span></div></div>
+ <div class="abs" id="s1q2" style="left:120px;top:660px;width:1000px;height:200px;background:var(--gold);border-radius:40px;box-shadow:0 30px 60px rgba(2,8,20,.45)">
+   <div class="t n" style="left:48px;top:28px;font-size:50px;font-weight:700;line-height:1.2;white-space:normal;width:900px"><span style="font-weight:500;font-style:italic">&ldquo;</span>I'll start preparing for interviews when my result comes.<span style="font-weight:500">&rdquo;</span></div></div>
+ <div class="circ" id="s1circ" style="left:1130px;top:200px;width:660px;height:660px"><div class="abs" id="stu1" style="left:50px;top:70px;width:560px;height:640px"></div></div>
+ <div class="abs" id="s1bub" style="left:1370px;top:30px;width:430px;height:260px">
+   <div class="abs" style="left:0;top:0;width:430px;height:240px;border-radius:120px;background:#fff;box-shadow:0 30px 60px rgba(2,8,20,.45)"></div>
+   <div class="abs" id="s1cal" style="left:50px;top:30px;width:170px;height:170px" data-icon="calendar"></div>
+   <div class="abs" id="s1hg" style="left:260px;top:40px;width:130px;height:150px" data-icon="hourglass"></div>
+   <div class="t n" id="s1res" style="left:62px;top:190px;font-size:0;opacity:0"></div>
+ </div>
+ <div class="abs" id="s1dots" style="left:1300px;top:270px;width:160px;height:120px">
+   <div class="abs" style="left:70px;top:0;width:54px;height:54px;border-radius:50%;background:#fff"></div>
+   <div class="abs" style="left:20px;top:64px;width:34px;height:34px;border-radius:50%;background:#fff"></div>
+ </div>
+</div></section>
+
+<!-- ============ S2 ============ -->
+<section class="scene" id="s2"><div class="cam">
+ <div class="card" id="s2paper" style="left:250px;top:80px;width:620px;height:640px;transform:rotate(-4deg)">
+   <div class="bar" style="left:50px;top:50px;width:320px;height:34px;background:var(--navy)"></div>
+   <div id="s2lines"></div>
+ </div>
+ <div class="abs" id="s2pencil" style="left:560px;top:260px;width:300px;height:300px" data-icon="pencil"></div>
+ <div class="abs" id="s2ring" style="left:130px;top:0;width:900px;height:900px;border-radius:50%;border:10px solid var(--gold);opacity:0"></div>
+ <div class="chip gold" id="s2c1" style="left:290px;top:770px;font-size:52px">Final group left to write</div>
+ <div class="abs" id="s2stop" style="left:1100px;top:90px;width:520px;height:520px" data-icon="stop"></div>
+ <div class="t" id="s2st" style="left:1100px;top:630px;width:520px;text-align:center;font-size:76px">Stop here</div>
+ <div class="chip navy" id="s2c2" style="left:1010px;top:770px;font-size:56px"><span class="g">Focus</span> on that group</div>
+</div></section>
+
+<!-- ============ S3 ============ -->
+<section class="scene" id="s3"><div class="cam">
+ <div class="card" id="s3card" style="left:230px;top:150px;width:1460px;height:560px"></div>
+ <div class="abs" id="s3icon" style="left:310px;top:230px;width:260px;height:260px" data-icon="clip"></div>
+ <div class="t n" id="s3t1" style="left:640px;top:240px;font-size:110px">Practical training</div>
+ <div class="chip red" id="s3left" style="left:640px;top:410px;font-size:60px">Still left</div>
+ <div class="abs" id="s3bar" style="left:310px;top:560px;width:1300px;height:44px;border-radius:22px;background:#DCE3EE"><div id="s3fill" class="abs" style="left:0;top:0;height:44px;width:1300px;border-radius:22px;background:linear-gradient(90deg,#F2B33D,#FFD479);transform-origin:left;transform:scaleX(.3)"></div></div>
+ <div class="abs" id="s3badge" style="left:1480px;top:480px;width:200px;height:200px" data-icon="num1"></div>
+ <div class="chip gold" id="s3fin" style="left:490px;top:760px;font-size:78px;padding:20px 54px">Finish this first</div>
+</div></section>
+
+<!-- ============ S4 ============ -->
+<section class="scene" id="s4"><div class="cam">
+ <div class="t g" id="s4n" style="left:150px;top:70px;font-size:300px;font-weight:800;letter-spacing:-6px">15</div>
+ <div class="t" id="s4m" style="left:560px;top:130px;font-size:100px">month</div>
+ <div class="t lead" id="s4m2" style="left:560px;top:240px;font-size:84px;font-weight:700;font-style:normal;color:#fff">scheme</div>
+ <div class="chip white" id="s4ex" style="left:1180px;top:150px;font-size:64px;border:6px dashed var(--gold)">Unless exempt</div>
+ <div class="bar" id="s4bar" style="left:290px;top:576px;width:1340px;height:28px;background:rgba(255,255,255,.18)"></div>
+ <div class="bar" id="s4bar2" style="left:290px;top:576px;width:1340px;height:28px;background:linear-gradient(90deg,#F2B33D,#FFD479);transform-origin:left;transform:scaleX(0)"></div>
+ <div class="abs" id="s4n1" style="left:230px;top:516px;width:148px;height:148px" data-icon="check"></div>
+ <div class="t" id="s4l1" style="left:120px;top:690px;width:360px;text-align:center;font-size:56px;white-space:normal;line-height:1.1">Training complete</div>
+ <div class="chip gold" id="s4bf" style="left:640px;top:440px;font-size:60px">Must be before</div>
+ <div class="abs" id="s4flag" style="left:1440px;top:410px;width:260px;height:270px" data-icon="flag"></div>
+ <div class="t" id="s4l2" style="left:1290px;top:690px;width:420px;text-align:center;font-size:56px;white-space:normal;line-height:1.1">Result declared</div>
+ <div class="chip navy" id="s4g1" style="left:900px;top:790px;font-size:50px">Both groups</div>
+ <div class="chip navy" id="s4g2" style="left:1290px;top:790px;font-size:50px">Remaining group</div>
+</div></section>
+
+<!-- ============ S5 ============ -->
+<section class="scene" id="s5"><div class="cam">
+ <div class="card" id="s5card" style="left:210px;top:110px;width:1500px;height:520px"></div>
+ <div class="abs" id="s5k1" style="left:290px;top:180px;width:120px;height:120px" data-icon="check"></div>
+ <div class="t n" id="s5r1" style="left:450px;top:195px;font-size:66px;font-weight:700;white-space:normal;width:1180px;line-height:1.1">Training requirement taken care of</div>
+ <div class="bar" style="left:290px;top:370px;width:1340px;height:4px;background:#DCE3EE"></div>
+ <div class="abs" id="s5k2" style="left:290px;top:430px;width:120px;height:120px" data-icon="check"></div>
+ <div class="t n" id="s5r2" style="left:450px;top:445px;font-size:66px;font-weight:700;white-space:normal;width:1180px;line-height:1.1">Written both groups, or your last group</div>
+ <div class="abs" id="s5badge" style="left:430px;top:690px;width:1060px;height:190px;background:var(--gold);border-radius:34px;transform:rotate(-2deg);box-shadow:0 30px 60px rgba(2,8,20,.5);border:6px solid #fff">
+   <div class="t n" style="left:0;top:34px;width:1060px;text-align:center;font-size:100px">This is for you</div></div>
+</div></section>
+
+<!-- ============ S6 ============ -->
+<section class="scene" id="s6"><div class="cam">
+ <div class="abs" id="s6q" style="left:120px;top:120px;width:760px;height:560px">
+   <div class="t g" id="s6q1" style="left:80px;top:20px;font-size:330px">?</div>
+   <div class="t g" id="s6q2" style="left:360px;top:200px;font-size:230px;opacity:.8">?</div>
+   <div class="t g" id="s6q3" style="left:20px;top:330px;font-size:170px;opacity:.65">?</div>
+   <div class="chip white" id="s6c1" style="left:20px;top:470px;font-size:54px">Unsure about your result?</div>
+ </div>
+ <div class="abs" id="s6b" style="left:120px;top:120px;width:760px;height:620px">
+   <div class="abs" style="left:230px;top:0;width:300px;height:300px" data-icon="inst"></div>
+   <div class="chip navy" id="s6c2" style="left:130px;top:350px;font-size:64px">The institute says</div>
+ </div>
+ <div class="card" id="s6cal" style="left:1000px;top:60px;width:760px;height:780px;overflow:hidden">
+   <div class="abs" style="left:0;top:0;width:760px;height:130px;background:var(--gold)"></div>
+   <div class="t n" style="left:0;top:28px;width:760px;text-align:center;font-size:58px">FEBRUARY 2027</div>
+   <div id="s6grid"></div>
+ </div>
+ <div class="chip navy" id="s6dec" style="left:100px;top:640px;font-size:50px;padding:12px 30px">December result</div>
+ <div class="chip gold" id="s6out" style="left:580px;top:640px;font-size:50px;padding:12px 30px">out by 5th</div>
+</div></section>
+
+<!-- ============ S7 ============ -->
+<section class="scene" id="s7"><div class="cam">
+ <div class="t lead" id="s7k" style="left:120px;top:100px;font-size:60px">Imagine</div>
+ <div class="t" id="s7t" style="left:120px;top:170px;font-size:130px">You <span class="g">qualify</span></div>
+ <div class="circ" id="s7circ" style="left:150px;top:350px;width:520px;height:520px"><div class="abs" id="stu7" style="left:30px;top:50px;width:460px;height:520px"></div></div>
+ <div id="s7conf"></div>
+ <div class="chip gold" id="s7morn" style="left:690px;top:430px;font-size:56px"><span style="display:inline-block;width:62px;height:62px" data-icon="sun"></span>Next morning</div>
+ <div class="phone" id="s7phone" style="left:1250px;top:90px">
+   <div class="scr">
+     <div class="abs" style="left:0;top:0;width:100%;height:130px;background:#13305A"></div>
+     <div class="abs" style="left:34px;top:26px;width:78px;height:78px;border-radius:50%;background:var(--gold)"></div>
+     <div class="t n" style="left:34px;top:38px;width:78px;text-align:center;font-size:48px">S</div>
+     <div class="t" style="left:136px;top:36px;font-size:46px">Senior</div>
+     <div class="abs" id="s7msg" style="left:30px;top:200px;width:380px;height:300px;background:#fff;border-radius:34px 34px 34px 8px;box-shadow:0 12px 24px rgba(11,31,58,.18)">
+       <div class="abs" style="left:34px;top:30px;width:100px;height:100px" data-icon="brief"></div>
+       <div class="t n" style="left:34px;top:150px;font-size:52px">Job opening</div>
+       <div class="chip gold" style="left:34px;top:218px;font-size:34px;padding:8px 28px;box-shadow:none">Apply</div>
+     </div>
+   </div>
+ </div>
+ <div class="abs" id="s7bell" style="left:1610px;top:40px;width:130px;height:130px" data-icon="bell"></div>
+</div></section>
+
+<!-- ============ S8 ============ -->
+<section class="scene" id="s8"><div class="cam">
+ <div class="card" id="s8doc" style="left:210px;top:140px;width:520px;height:660px">
+   <div class="abs" style="left:46px;top:50px;width:110px;height:110px;border-radius:50%;background:#DCE3EE"></div>
+   <div class="bar" style="left:180px;top:70px;width:250px;height:28px;background:var(--navy)"></div>
+   <div class="bar" style="left:180px;top:118px;width:180px;height:20px;background:#C9D2E0"></div>
+   <div id="s8lines"></div>
+ </div>
+ <div class="t" id="s8lab" style="left:200px;top:830px;font-size:60px;font-weight:700;display:none">Resume</div>
+ <div class="abs" id="s8plane" style="left:780px;top:430px;width:200px;height:200px" data-icon="plane"></div>
+ <div class="chip green" id="s8sent" style="left:200px;top:830px;font-size:56px">Resume sent <span style="display:inline-block;width:56px;height:56px" data-icon="checkw"></span></div>
+ <div class="phone" id="s8phone" style="left:1180px;top:90px">
+   <div class="scr" style="background:linear-gradient(180deg,#1A3D70,#0B1F3A)">
+     <div class="t" style="left:0;top:90px;width:100%;text-align:center;font-size:44px;font-weight:600;color:var(--grey)">Incoming call</div>
+     <div class="abs" id="s8ring1" style="left:120px;top:170px;width:230px;height:230px;border-radius:50%;border:6px solid var(--gold);opacity:0"></div>
+     <div class="abs" id="s8ring2" style="left:120px;top:170px;width:230px;height:230px;border-radius:50%;border:6px solid var(--gold);opacity:0"></div>
+     <div class="circ" id="s8av" style="left:120px;top:170px;width:230px;height:230px;background:#DCE3EE;box-shadow:inset 0 0 0 6px var(--gold)"><div class="abs" id="rec8" style="left:5px;top:20px;width:220px;height:250px"></div></div>
+     <div class="t" style="left:0;top:450px;width:100%;text-align:center;font-size:64px">Recruiter</div>
+     <div class="abs" style="left:70px;top:620px;width:140px;height:140px;border-radius:50%;background:var(--red)"></div>
+     <div class="abs" id="s8ans" style="left:260px;top:620px;width:140px;height:140px;border-radius:50%;background:var(--green)"><div class="abs" style="left:34px;top:34px;width:72px;height:72px" data-icon="phonew"></div></div>
+   </div>
+ </div>
+</div></section>
+
+<!-- ============ S9 ============ -->
+<section class="scene" id="s9"><div class="cam">
+ <div class="dcard" id="s9call" style="left:130px;top:170px;width:620px;height:660px">
+   <div class="circ" style="left:160px;top:50px;width:300px;height:300px;background:#DCE3EE;box-shadow:inset 0 0 0 8px var(--gold)"><div class="abs" id="rec9" style="left:10px;top:30px;width:280px;height:320px"></div></div>
+   <div class="t" style="left:0;top:380px;width:620px;text-align:center;font-size:62px">Recruiter</div>
+   <div class="chip green" style="left:170px;top:470px;font-size:36px;padding:8px 26px;box-shadow:none">On call</div>
+   <div id="s9wave" class="abs" style="left:110px;top:550px;width:400px;height:90px"></div>
+ </div>
+ <div class="card" id="s9bub" style="left:860px;top:210px;width:900px;height:560px;border-radius:50px">
+   <div class="abs" style="left:-48px;top:250px;width:0;height:0;border-top:40px solid transparent;border-bottom:40px solid transparent;border-right:60px solid #fff"></div>
+   <div class="t n" id="s9q" style="left:60px;top:60px;width:790px;white-space:normal;font-size:76px;font-weight:700;line-height:1.18"></div>
+ </div>
+</div></section>
+
+<!-- ============ S10 ============ -->
+<section class="scene" id="s10"><div class="cam">
+ <div class="circ" id="s10circ" style="left:100px;top:230px;width:560px;height:560px"><div class="abs" id="stu10" style="left:30px;top:50px;width:500px;height:570px"></div></div>
+ <div class="abs" id="s10dots" style="left:620px;top:660px;width:120px;height:110px">
+   <div class="abs" style="left:0;top:50px;width:60px;height:60px;border-radius:50%;background:#fff"></div>
+   <div class="abs" style="left:68px;top:0;width:38px;height:38px;border-radius:50%;background:#fff"></div>
+ </div>
+ <div class="card" id="s10cloud" style="left:780px;top:70px;width:1060px;height:690px;border-radius:120px">
+   <div id="s10steps"></div>
+ </div>
+ <div id="s10sheets"></div>
+ <div class="chip gold" id="s10mo" style="left:790px;top:800px;font-size:52px">Months since your internship</div>
+ <div class="t g" id="s10ex" style="left:780px;top:800px;font-size:0"></div>
+</div></section>
+
+<!-- ============ S11 ============ -->
+<section class="scene" id="s11"><div class="cam">
+ <div class="card" id="s11L" style="left:120px;top:110px;width:780px;height:740px">
+   <div class="chip navy" id="s11Lh" style="left:50px;top:40px;font-size:56px"><span style="display:inline-block;width:62px;height:62px" data-icon="pencilg"></span>Write it in English</div>
+   <div id="s11lines"></div>
+   <div class="abs" id="s11ok" style="left:300px;top:490px;width:180px;height:180px" data-icon="check"></div>
+ </div>
+ <div class="card" id="s11R" style="left:1020px;top:110px;width:780px;height:740px">
+   <div class="chip navy" id="s11Rh" style="left:50px;top:40px;font-size:56px"><span style="display:inline-block;width:62px;height:62px" data-icon="phoneg"></span>Say it on the phone</div>
+   <div id="s11wave" class="abs" style="left:110px;top:300px;width:560px;height:200px"></div>
+   <div class="t" id="s11sq" style="left:600px;top:520px;font-size:120px;color:var(--red)">!?</div>
+ </div>
+ <div class="abs" id="s11vs" style="left:870px;top:410px;width:180px;height:180px;border-radius:50%;background:var(--gold);box-shadow:0 20px 40px rgba(2,8,20,.5);border:6px solid #fff"><div class="t n" style="left:0;top:46px;width:168px;text-align:center;font-size:68px">VS</div></div>
+ <div class="abs" id="s11diff" style="left:1080px;top:640px;width:700px;height:150px;border:8px solid var(--red);border-radius:26px;transform:rotate(-6deg);background:rgba(255,255,255,.96)"><div class="t" style="left:0;top:20px;width:684px;text-align:center;font-size:84px;color:var(--red)">DIFFERENT</div></div>
+</div></section>
+
+<!-- ============ S12 ============ -->
+<section class="scene" id="s12"><div class="cam">
+ <div class="dcard" id="s12strip" style="left:590px;top:50px;width:740px;height:130px;border-radius:70px">
+   <div class="circ" style="left:14px;top:14px;width:100px;height:100px;background:#DCE3EE;box-shadow:inset 0 0 0 4px var(--gold)"><div class="abs" id="rec12" style="left:5px;top:12px;width:90px;height:105px"></div></div>
+   <div class="t" style="left:140px;top:22px;font-size:46px;font-weight:700">Recruiter</div>
+   <div class="t" style="left:140px;top:70px;font-size:30px;font-weight:600;color:var(--green)">On call</div>
+   <div id="s12wave" class="abs" style="left:430px;top:30px;width:270px;height:70px"></div>
+ </div>
+ <div class="chip gold" id="s12nq" style="left:300px;top:230px;font-size:56px">Next question</div>
+ <div class="abs" id="s12found" style="left:800px;top:196px;width:680px;height:130px;background:var(--red);border-radius:22px;border:6px solid #fff;transform:rotate(-3deg);box-shadow:0 24px 40px rgba(2,8,20,.5)">
+   <div class="t" style="left:0;top:20px;width:668px;text-align:center;font-size:76px">FOUNDATION</div></div>
+ <div class="card" id="s12q" style="left:200px;top:370px;width:1520px;height:270px;border-radius:50px">
+   <div class="t n" id="s12qt" style="left:60px;top:36px;width:1400px;white-space:normal;font-size:84px;font-weight:800;line-height:1.1;text-align:center"></div>
+ </div>
+ <div id="s12slots"></div>
+</div></section>
+
+ <div id="caps"></div>
+ <div id="vig"></div>
+</div>
+<script src="lib/gsap.min.js"></script>
+<script src="captions.js"></script>
+<script src="scenes.js"></script>
+</body></html>
